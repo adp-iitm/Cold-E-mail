@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReachIndia AI — Zero-API-Key Founder Outreach Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#09090b',
+              900: '#101014',
+              850: '#16161b',
+              800: '#1c1c22',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .drawer-enter { transform: translateX(100%); }
+    .drawer-open { transform: translateX(0); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(113, 113, 122, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(113, 113, 122, 0.55); }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-obsidian-950 dark:text-zinc-100 min-h-screen transition-colors duration-150">
+
+  <!-- Top Linear-style Header -->
+  <header class="sticky top-0 z-30 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-obsidian-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-sm shadow-indigo-500/20 shrink-0">
+          <i data-lucide="send" class="w-4 h-4 text-white"></i>
+        </div>
+        <div class="flex items-center gap-2.5 truncate">
+          <span class="font-semibold tracking-tight text-sm sm:text-base">ReachIndia AI</span>
+          <span class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            Zero API Keys • Local NLP
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          Safe Test Mode Active
+        </span>
+
+        <button
+          id="headerDemoBtn"
+          type="button"
+          onclick="loadDemoProfile()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-600/20 transition cursor-pointer"
+        >
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Load Sample Builder Profile</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          onclick="toggleTheme()"
+          title="Toggle Dark / Light Theme"
+          class="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 hover:bg-zinc-100 dark:hover:bg-obsidian-800 text-zinc-600 dark:text-zinc-300 transition cursor-pointer"
+        >
+          <i id="themeIcon" data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 5-Step Workspace Bar -->
+    <div class="border-t border-zinc-200/70 dark:border-zinc-800/70 bg-zinc-50/80 dark:bg-obsidian-900/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto py-1.5 no-scrollbar">
+        <button onclick="setStep(1)" data-step-btn="1" class="step-tab flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition cursor-pointer">
+          <span class="w-4 h-4 rounded-full text-[10px] font-mono flex items-center justify-center border">1</span>
+          <span>Your Background</span>
+        </button>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-zinc-400 shrink-0"></i>
+        <button onclick="setStep(2)" data-step-btn="2" class="step-tab flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition cursor-pointer">
+          <span class="w-4 h-4 rounded-full text-[10px] font-mono flex items-center justify-center border">2</span>
+          <span>Ranked Founders</span>
+          <span id="navMatchCount" class="px-1.5 py-0.2 rounded bg-zinc-200 dark:bg-zinc-800 text-[10px] font-mono tabular-nums">20</span>
+        </button>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-zinc-400 shrink-0"></i>
+        <button onclick="openCurrentDrawer()" data-step-btn="3" class="step-tab flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition cursor-pointer">
+          <span class="w-4 h-4 rounded-full text-[10px] font-mono flex items-center justify-center border">3</span>
+          <span>Founder Drawer</span>
+        </button>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-zinc-400 shrink-0"></i>
+        <button onclick="setStep(4)" data-step-btn="4" class="step-tab flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition cursor-pointer">
+          <span class="w-4 h-4 rounded-full text-[10px] font-mono flex items-center justify-center border">4</span>
+          <span>Review &amp; Test Send</span>
+        </button>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-zinc-400 shrink-0"></i>
+        <button onclick="setStep(5)" data-step-btn="5" class="step-tab flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition cursor-pointer">
+          <span class="w-4 h-4 rounded-full text-[10px] font-mono flex items-center justify-center border">5</span>
+          <span>Outreach Tracker</span>
+          <span id="navOutreachCount" class="px-1.5 py-0.2 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-[10px] font-mono tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+
+    <!-- STEP 1: YOUR BACKGROUND -->
+    <section id="step-1" class="step-panel space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-wider text-indigo-500 dark:text-indigo-400">Step 01 • Deterministic CV &amp; Profile Parser</p>
+          <h1 class="text-2xl font-semibold tracking-tight mt-1">Tell us what you build</h1>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+            Upload a PDF resume or enter your stack. TF-IDF + tag-overlap NLP ranks 20 high-growth Indian startups locally — zero keys required.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="loadDemoProfile()"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border border-indigo-500/30 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/20 transition cursor-pointer shrink-0"
+        >
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+          1-Click Demo: Sample Builder Profile
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Input Form -->
+        <form id="profileForm" onsubmit="submitProfile(event)" class="lg:col-span-7 space-y-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 p-5 shadow-sm">
+          <!-- PDF Dropzone -->
+          <div>
+            <label class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5">Resume / CV PDF (parsed locally via pypdf)</label>
+            <label
+              id="pdfDropzone"
+              class="flex flex-col items-center justify-center w-full h-28 px-4 rounded-lg border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50/70 dark:bg-obsidian-950/60 hover:border-indigo-500/60 transition cursor-pointer"
+            >
+              <div class="flex items-center gap-2.5 text-sm text-zinc-600 dark:text-zinc-300">
+                <i data-lucide="file-up" class="w-4 h-4 text-indigo-500"></i>
+                <span id="pdfFileLabel">Drop PDF resume here or <span class="text-indigo-500 font-medium">browse file</span></span>
+              </div>
+              <p class="text-[11px] text-zinc-500 mt-1">Stays on this instance • No third-party LLM upload</p>
+              <input id="resumePdfInput" type="file" accept=".pdf,application/pdf" class="hidden" onchange="handlePdfSelected(this)" />
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="inputName" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">Your Name</label>
+              <input id="inputName" type="text" placeholder="e.g., Aarav Sharma" class="w-full px-3 py-2 rounded-lg text-sm bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label for="inputRoles" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">Target Roles</label>
+              <input id="inputRoles" type="text" placeholder="e.g., Founding Engineer / AI Product Builder" class="w-full px-3 py-2 rounded-lg text-sm bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="inputSkills" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">Core Skills &amp; Stack (comma-separated)</label>
+            <input id="inputSkills" type="text" placeholder="Python, PyTorch, FastAPI, TypeScript, React, LLMs, Voice AI, Distributed Systems" class="w-full px-3 py-2 rounded-lg text-sm bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <div>
+            <label for="inputBuilt" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">What You've Built (1–2 concrete projects or metrics)</label>
+            <textarea id="inputBuilt" rows="3" placeholder="e.g., Built a low-latency Hindi-English voice AI agent with FastAPI + PyTorch and scaled a RAG pipeline to 50k queries/day." class="w-full px-3 py-2 rounded-lg text-sm bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-indigo-500"></textarea>
+          </div>
+
+          <div>
+            <label for="inputRawText" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">Additional Bio / Paste Resume Text (Optional)</label>
+            <textarea id="inputRawText" rows="3" placeholder="Paste additional experience, education, or GitHub highlights..." class="w-full px-3 py-2 rounded-lg text-sm bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-indigo-500"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
+            <span class="text-xs text-zinc-500 flex items-center gap-1.5">
+              <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+              TF-IDF cosine similarity + keyword extraction
+            </span>
+            <button
+              id="analyzeBtn"
+              type="submit"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-600/20 transition cursor-pointer"
+            >
+              <span>Analyze &amp; Rank 20 Founders</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Right Live Extracted Signal Panel -->
+        <div class="lg:col-span-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 p-5 shadow-sm flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold flex items-center gap-2">
+                <i data-lucide="scan-search" class="w-4 h-4 text-indigo-500"></i>
+                Extracted Signal Preview
+              </h2>
+              <span id="profileStatusPill" class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">
+                Waiting for input
+              </span>
+            </div>
+
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-2">Detected Technical &amp; Domain Chips</p>
+              <div id="extractedSkillsChips" class="flex flex-wrap gap-1.5">
+                <span class="text-xs text-zinc-500">Click "Load Sample Builder Profile" or upload a PDF to extract chips.</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-1.5">Inferred Domain Clusters</p>
+              <div id="extractedDomains" class="flex flex-wrap gap-1.5">
+                <span class="text-xs text-zinc-500">—</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-1.5">Build Hook (Used in Cold Emails)</p>
+              <p id="extractedHook" class="text-xs text-zinc-700 dark:text-zinc-300 bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 rounded-lg p-3 leading-relaxed">
+                —
+              </p>
+            </div>
+
+            <div id="educationBlock" class="hidden">
+              <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-1.5">Education Signals</p>
+              <ul id="extractedEducation" class="text-xs text-zinc-600 dark:text-zinc-400 space-y-1 list-disc list-inside"></ul>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+            <span class="text-xs text-zinc-500">Ready to view matches?</span>
+            <button type="button" onclick="setStep(2)" class="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">
+              <span>Go to Ranked Founders</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: RANKED FOUNDERS -->
+    <section id="step-2" class="step-panel hidden space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-wider text-indigo-500 dark:text-indigo-400">Step 02 • Semantic Match &amp; Live MX Engine</p>
+          <h1 class="text-2xl font-semibold tracking-tight mt-1">Ranked Indian Startup Founders</h1>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+            Sorted by TF-IDF cosine similarity + tag overlap against <span id="activeProfileBadge" class="font-medium text-zinc-900 dark:text-zinc-100">your profile</span>.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="fetchMatches(true)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition cursor-pointer">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            Re-verify MX &amp; Rank
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 p-3">
+        <div class="lg:col-span-5 relative">
+          <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3 top-2.5"></i>
+          <input
+            id="filterSearch"
+            type="text"
+            oninput="renderMatches()"
+            placeholder="Search founder, company, tag, or milestone..."
+            class="w-full pl-9 pr-3 py-1.5 rounded-lg text-sm bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-indigo-500"
+          />
+        </div>
+        <div class="lg:col-span-3">
+          <select id="filterStage" onchange="renderMatches()" class="w-full px-3 py-1.5 rounded-lg text-sm bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-indigo-500">
+            <option value="all">All Stages</option>
+            <option value="Seed">Seed</option>
+            <option value="Series A">Series A</option>
+            <option value="Series B">Series B</option>
+            <option value="Series C">Series C</option>
+            <option value="Growth">Growth / Late Stage / Unicorn</option>
+          </select>
+        </div>
+        <div class="lg:col-span-2">
+          <select id="filterLocation" onchange="renderMatches()" class="w-full px-3 py-1.5 rounded-lg text-sm bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-indigo-500">
+            <option value="all">All Hubs</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Gurugram">Gurugram</option>
+            <option value="Chennai">Chennai</option>
+          </select>
+        </div>
+        <div class="lg:col-span-2">
+          <select id="filterMinScore" onchange="renderMatches()" class="w-full px-3 py-1.5 rounded-lg text-sm bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-indigo-500">
+            <option value="0">Any Score (0%+)</option>
+            <option value="50">50%+ Match</option>
+            <option value="70">70%+ Match</option>
+            <option value="80">80%+ Match</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="matchesLoading" class="hidden py-12 text-center text-sm text-zinc-500">
+        <div class="inline-flex items-center gap-2">
+          <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-indigo-500"></i>
+          <span>Running TF-IDF ranking &amp; live DNS MX verification across 20 Indian startups...</span>
+        </div>
+      </div>
+
+      <!-- Founders Grid -->
+      <div id="matchesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- STEP 4: REVIEW & TEST SEND -->
+    <section id="step-4" class="step-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-wider text-indigo-500 dark:text-indigo-400">Step 04 • Grounded Cold Email Studio</p>
+          <h1 class="text-2xl font-semibold tracking-tight mt-1">Review &amp; Safe Test Send</h1>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+            Sub-110-word, zero-fluff copy woven from your build history and the startup's milestone.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="setStep(2)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition cursor-pointer">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            Switch Founder
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Context & Controls -->
+        <div class="lg:col-span-5 space-y-4">
+          <!-- Target Card -->
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-xs text-zinc-500">Target Founder</p>
+                <h3 id="composerFounderName" class="text-base font-semibold">—</h3>
+                <p id="composerCompanyRole" class="text-xs text-zinc-500">—</p>
+              </div>
+              <span id="composerScoreBadge" class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 tabular-nums">—</span>
+            </div>
+
+            <div>
+              <label for="composerToEmail" class="block text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-1">MX-Verified Email Guess</label>
+              <select id="composerToEmail" class="w-full px-3 py-1.5 rounded-lg text-xs font-mono bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-indigo-500"></select>
+              <p id="composerMxNote" class="text-[11px] text-zinc-500 mt-1"></p>
+            </div>
+          </div>
+
+          <!-- Tone Switcher -->
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 p-4 space-y-3">
+            <p class="text-xs font-semibold">Tone Preset</p>
+            <div class="grid grid-cols-3 gap-2" id="toneButtons">
+              <button type="button" onclick="selectTone('Direct Builder')" data-tone="Direct Builder" class="tone-btn px-2.5 py-2 rounded-lg text-xs font-medium border transition cursor-pointer">Direct Builder</button>
+              <button type="button" onclick="selectTone('Product-Led')" data-tone="Product-Led" class="tone-btn px-2.5 py-2 rounded-lg text-xs font-medium border transition cursor-pointer">Product-Led</button>
+              <button type="button" onclick="selectTone('Concise Peer')" data-tone="Concise Peer" class="tone-btn px-2.5 py-2 rounded-lg text-xs font-medium border transition cursor-pointer">Concise Peer</button>
+            </div>
+          </div>
+
+          <!-- Grounded Hooks -->
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 p-4 space-y-2.5">
+            <p class="text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="anchor" class="w-3.5 h-3.5 text-indigo-500"></i>
+              Grounded Hooks Used
+            </p>
+            <div class="text-xs space-y-2 text-zinc-600 dark:text-zinc-400">
+              <div>
+                <span class="font-medium text-zinc-800 dark:text-zinc-200">Milestone:</span>
+                <span id="hookMilestone">—</span>
+              </div>
+              <div>
+                <span class="font-medium text-zinc-800 dark:text-zinc-200">Your Build:</span>
+                <span id="hookUserBuild">—</span>
+              </div>
+              <div class="flex flex-wrap gap-1 pt-1" id="hookSkillsBadges"></div>
+            </div>
+          </div>
+
+          <!-- Optional User-Configured SMTP Test-to-Self -->
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 p-4">
+            <button type="button" onclick="toggleSmtpPanel()" class="w-full flex items-center justify-between text-xs font-semibold cursor-pointer">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="server" class="w-3.5 h-3.5 text-zinc-400"></i>
+                Optional: Local / User SMTP Test-to-Self
+              </span>
+              <i id="smtpChevron" data-lucide="chevron-down" class="w-4 h-4 text-zinc-400"></i>
+            </button>
+            <div id="smtpPanel" class="hidden mt-3 pt-3 border-t border-zinc-100 dark:border-zinc-800 space-y-2.5">
+              <p class="text-[11px] text-amber-600 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-md p-2">
+                Guardrail: SMTP sends ONLY to your own test inbox below — never to external founders. Credentials stay in browser memory only.
+              </p>
+              <div class="grid grid-cols-3 gap-2">
+                <input id="smtpHost" type="text" placeholder="smtp.gmail.com" class="col-span-2 px-2.5 py-1.5 rounded-md text-xs bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800" />
+                <input id="smtpPort" type="number" value="587" placeholder="587" class="px-2.5 py-1.5 rounded-md text-xs bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="smtpUser" type="text" placeholder="SMTP Username" class="px-2.5 py-1.5 rounded-md text-xs bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800" />
+                <input id="smtpPass" type="password" placeholder="App Password" class="px-2.5 py-1.5 rounded-md text-xs bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800" />
+              </div>
+              <input id="smtpTestTo" type="email" placeholder="Your own email (test-to-self recipient)" class="w-full px-2.5 py-1.5 rounded-md text-xs bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800" />
+              <button
+                type="button"
+                onclick="sendOutreach('test_smtp')"
+                class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/20 transition cursor-pointer"
+              >
+                <i data-lucide="mail-check" class="w-3.5 h-3.5"></i>
+                Send SMTP Test to My Own Inbox
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Split-Pane Live Email Editor -->
+        <div class="lg:col-span-7 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 p-5 flex flex-col justify-between space-y-4 shadow-sm">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-zinc-100 dark:border-zinc-800">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="text-xs font-medium text-zinc-600 dark:text-zinc-300">Live Draft Editor</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="wordCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono tabular-nums bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                  0 / 110 words
+                </span>
+                <button type="button" onclick="regenerateCurrentEmail()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition cursor-pointer">
+                  <i data-lucide="rotate-cw" class="w-3 h-3"></i>
+                  Regenerate
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="composerSubject" class="block text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-1">Subject Line</label>
+              <input id="composerSubject" type="text" class="w-full px-3 py-2 rounded-lg text-sm font-medium bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-indigo-500" />
+            </div>
+
+            <div>
+              <label for="composerBody" class="block text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-1">Email Body</label>
+              <textarea id="composerBody" rows="11" oninput="updateWordCount()" class="w-full px-3.5 py-3 rounded-lg text-sm leading-relaxed bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-indigo-500"></textarea>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="copyEmailToClipboard()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition cursor-pointer">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                Copy Email
+              </button>
+              <button type="button" onclick="sendOutreach('draft')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition cursor-pointer">
+                <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                Save Draft
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onclick="sendOutreach('test_simulated')"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm shadow-emerald-600/20 transition cursor-pointer"
+            >
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              Send Safe Test Email
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5: OUTREACH TRACKER -->
+    <section id="step-5" class="step-panel hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-wider text-indigo-500 dark:text-indigo-400">Step 05 • Persistent Outreach CRM</p>
+          <h1 class="text-2xl font-semibold tracking-tight mt-1">Outreach Tracker</h1>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">
+            Track drafted notes, simulated test sends, follow-ups, and founder replies.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="inline-flex rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 p-0.5">
+            <button type="button" onclick="setTrackerView('table')" id="viewTableBtn" class="px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer">Table</button>
+            <button type="button" onclick="setTrackerView('kanban')" id="viewKanbanBtn" class="px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer">Kanban</button>
+          </div>
+          <select id="trackerStatusFilter" onchange="renderOutreach()" class="px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-obsidian-900 border border-zinc-200 dark:border-zinc-800">
+            <option value="All">All Statuses</option>
+            <option value="Drafted">Drafted</option>
+            <option value="Test Sent">Test Sent</option>
+            <option value="Follow-up Due">Follow-up Due</option>
+            <option value="Replied">Replied</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div id="trackerStats" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+
+      <!-- Empty State -->
+      <div id="trackerEmpty" class="hidden rounded-xl border border-dashed border-zinc-300 dark:border-zinc-800 p-10 text-center space-y-3">
+        <p class="text-sm font-medium text-zinc-700 dark:text-zinc-300">No outreach records yet</p>
+        <p class="text-xs text-zinc-500">Pick a matched founder, customize your note, and click "Send Safe Test Email".</p>
+        <button type="button" onclick="setStep(2)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white hover:bg-indigo-500 transition cursor-pointer">
+          Browse Ranked Founders
+        </button>
+      </div>
+
+      <!-- Table View -->
+      <div id="trackerTableWrap" class="hidden overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900">
+        <table class="w-full text-left text-xs">
+          <thead class="border-b border-zinc-200 dark:border-zinc-800 text-zinc-500 font-mono uppercase text-[11px]">
+            <tr>
+              <th class="px-4 py-3">Founder / Company</th>
+              <th class="px-4 py-3">Email &amp; Subject</th>
+              <th class="px-4 py-3">Tone / Words</th>
+              <th class="px-4 py-3">Status</th>
+              <th class="px-4 py-3">Updated</th>
+              <th class="px-4 py-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="trackerTableBody" class="divide-y divide-zinc-100 dark:divide-zinc-800/70"></tbody>
+        </table>
+      </div>
+
+      <!-- Kanban View -->
+      <div id="trackerKanbanWrap" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- STEP 3: FOUNDER PROFILE SLIDE-OVER DRAWER -->
+  <div id="drawerBackdrop" onclick="closeDrawer()" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs hidden"></div>
+  <aside
+    id="founderDrawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-lg bg-white dark:bg-obsidian-900 border-l border-zinc-200 dark:border-zinc-800 shadow-2xl transform translate-x-full transition-transform duration-200 ease-out flex flex-col"
+  >
+    <div class="px-5 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+      <div>
+        <p class="text-[11px] font-mono uppercase tracking-wider text-indigo-500">Step 03 • Founder Profile Drawer</p>
+        <h2 id="drawerTitle" class="text-lg font-semibold mt-0.5">—</h2>
+      </div>
+      <button type="button" onclick="closeDrawer()" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-obsidian-800 text-zinc-500 cursor-pointer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <div id="drawerBody" class="flex-1 overflow-y-auto p-5 space-y-5 text-sm">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="p-4 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-obsidian-950/70 flex items-center justify-between gap-3">
+      <a id="drawerLinkedInLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition">
+        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        LinkedIn Profile
+      </a>
+      <button
+        id="drawerComposeBtn"
+        type="button"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition cursor-pointer"
+      >
+        <span>Draft Cold Email</span>
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    const state = {
+      step: 1,
+      profile: null,
+      matches: [],
+      selectedStartup: null,
+      selectedTone: 'Direct Builder',
+      currentDraft: null,
+      outreach: [],
+      trackerView: 'table',
+      drawerOpen: false,
+    };
+
+    const STATUS_COLORS = {
+      'Drafted': 'bg-zinc-500/10 text-zinc-600 dark:text-zinc-300 border-zinc-500/20',
+      'Test Sent': 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
+      'Follow-up Due': 'bg-amber-500/10 text-amber-600 dark:text-amber-300 border-amber-500/20',
+      'Replied': 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20',
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-600 text-white border-red-500'
+        : type === 'success'
+        ? 'bg-emerald-600 text-white border-emerald-500'
+        : 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-zinc-700 dark:border-zinc-300';
+      toast.className = `pointer-events-auto px-3.5 py-2.5 rounded-lg text-xs font-medium border shadow-lg transition-opacity duration-200 ${colors}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 220);
+      }, 3200);
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('reachindia_theme', isDark ? 'dark' : 'light');
+      const icon = document.getElementById('themeIcon');
+      icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      lucide.createIcons();
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem('reachindia_theme');
+      const html = document.documentElement;
+      if (saved === 'light') {
+        html.classList.remove('dark');
+      } else {
+        html.classList.add('dark');
+      }
+      const isDark = html.classList.contains('dark');
+      const icon = document.getElementById('themeIcon');
+      if (icon) icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+    }
+
+    function setStep(stepNum) {
+      state.step = stepNum;
+      document.querySelectorAll('.step-panel').forEach((el) => el.classList.add('hidden'));
+      const activePanel = document.getElementById(`step-${stepNum}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.step-tab').forEach((btn) => {
+        const s = Number(btn.getAttribute('data-step-btn'));
+        const isActive = s === stepNum || (state.drawerOpen && s === 3);
+        btn.className = isActive
+          ? 'step-tab flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition cursor-pointer bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25'
+          : 'step-tab flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition cursor-pointer text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200/60 dark:hover:bg-obsidian-800';
+      });
+
+      if (stepNum === 2 && state.matches.length === 0) {
+        fetchMatches(true);
+      }
+      if (stepNum === 4 && !state.selectedStartup && state.matches.length > 0) {
+        openComposer(state.matches[0].id);
+      }
+      if (stepNum === 5) {
+        fetchOutreach();
+      }
+      lucide.createIcons();
+    }
+
+    function handlePdfSelected(input) {
+      const file = input.files && input.files[0];
+      const label = document.getElementById('pdfFileLabel');
+      if (file) {
+        label.innerHTML = `<span class="font-medium text-indigo-500">${escapeHtml(file.name)}</span> (${Math.round(file.size / 1024)} KB) ready`;
+      }
+    }
+
+    async function loadDemoProfile() {
+      try {
+        const res = await fetch('/api/demo-profile');
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Failed to load demo profile');
+        applyProfileToUI(data.profile);
+        showToast('Loaded Sample Builder Profile (Aarav Sharma)', 'success');
+        await fetchMatches(true);
+        setStep(2);
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    function applyProfileToUI(profile) {
+      state.profile = profile;
+      document.getElementById('inputName').value = profile.name || '';
+      document.getElementById('inputRoles').value = profile.target_roles || '';
+      document.getElementById('inputSkills').value = profile.skills_input || (profile.extracted_skills || []).join(', ');
+      document.getElementById('inputBuilt').value = profile.what_built || '';
+      document.getElementById('inputRawText').value = profile.raw_text || '';
+      document.getElementById('activeProfileBadge').textContent = profile.name || 'your profile';
+
+      const statusPill = document.getElementById('profileStatusPill');
+      statusPill.textContent = profile.is_demo ? 'Demo Profile Active' : 'Profile Parsed';
+      statusPill.className = 'px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20';
+
+      const chipsEl = document.getElementById('extractedSkillsChips');
+      const skills = profile.extracted_skills || [];
+      chipsEl.innerHTML = skills.length
+        ? skills.map((s) => `<span class="px-2 py-0.5 rounded-md text-xs font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">${escapeHtml(s)}</span>`).join('')
+        : '<span class="text-xs text-zinc-500">No skills detected yet.</span>';
+
+      const domainsEl = document.getElementById('extractedDomains');
+      const domains = profile.domain_interests || [];
+      domainsEl.innerHTML = domains.length
+        ? domains.map((d) => `<span class="px-2 py-0.5 rounded-md text-xs bg-zinc-100 dark:bg-obsidian-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">${escapeHtml(d)}</span>`).join('')
+        : '<span class="text-xs text-zinc-500">—</span>';
+
+      document.getElementById('extractedHook').textContent = profile.summary_hook || '—';
+
+      const eduBlock = document.getElementById('educationBlock');
+      const eduList = document.getElementById('extractedEducation');
+      if (profile.education && profile.education.length) {
+        eduBlock.classList.remove('hidden');
+        eduList.innerHTML = profile.education.map((e) => `<li>${escapeHtml(e)}</li>`).join('');
+      } else {
+        eduBlock.classList.add('hidden');
+      }
+    }
+
+    async function submitProfile(event) {
+      event.preventDefault();
+      const btn = document.getElementById('analyzeBtn');
+      btn.disabled = true;
+      btn.classList.add('opacity-70');
+
+      try {
+        const formData = new FormData();
+        const pdfInput = document.getElementById('resumePdfInput');
+        if (pdfInput.files && pdfInput.files[0]) {
+          formData.append('resume_pdf', pdfInput.files[0]);
+        }
+        formData.append('name', document.getElementById('inputName').value);
+        formData.append('target_roles', document.getElementById('inputRoles').value);
+        formData.append('skills', document.getElementById('inputSkills').value);
+        formData.append('what_built', document.getElementById('inputBuilt').value);
+        formData.append('raw_text', document.getElementById('inputRawText').value);
+
+        const res = await fetch('/api/profile', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Could not parse profile');
+
+        applyProfileToUI(data.profile);
+        showToast(`Parsed ${data.profile.extracted_skills.length} skills — ranking 20 founders...`, 'success');
+        await fetchMatches(true);
+        setStep(2);
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-70');
+      }
+    }
+
+    async function fetchMatches(includeMx = true) {
+      const loader = document.getElementById('matchesLoading');
+      const grid = document.getElementById('matchesGrid');
+      loader.classList.remove('hidden');
+      grid.classList.add('opacity-50');
+
+      try {
+        const res = await fetch('/api/matches', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ profile: state.profile, include_mx: includeMx }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Failed to rank matches');
+        state.matches = data.matches || [];
+        document.getElementById('navMatchCount').textContent = state.matches.length;
+        renderMatches();
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        loader.classList.add('hidden');
+        grid.classList.remove('opacity-50');
+      }
+    }
+
+    function renderMatches() {
+      const grid = document.getElementById('matchesGrid');
+      const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+      const stage = document.getElementById('filterStage').value.toLowerCase();
+      const loc = document.getElementById('filterLocation').value.toLowerCase();
+      const minScore = Number(document.getElementById('filterMinScore').value || 0);
+
+      const filtered = state.matches.filter((m) => {
+        if (m.match_score < minScore) return false;
+        if (stage !== 'all' && !m.stage.toLowerCase().includes(stage)) return false;
+        if (loc !== 'all' && !m.location.toLowerCase().includes(loc)) return false;
+        if (q) {
+          const hay = `${m.company} ${m.founder} ${m.role} ${m.bio} ${m.recent_milestone} ${(m.tags || []).join(' ')}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full rounded-xl border border-dashed border-zinc-300 dark:border-zinc-800 p-8 text-center text-sm text-zinc-500">No founders match your current filters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((m) => {
+        const scoreColor = m.match_score >= 75
+          ? 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 border-emerald-500/25'
+          : m.match_score >= 55
+          ? 'bg-indigo-500/12 text-indigo-600 dark:text-indigo-400 border-indigo-500/25'
+          : 'bg-zinc-500/12 text-zinc-600 dark:text-zinc-300 border-zinc-500/25';
+
+        const mxBadge = m.mx_valid
+          ? `<span title="${escapeHtml(m.deliverability_note)}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"><i data-lucide="shield-check" class="w-3 h-3"></i>${escapeHtml(m.email_guess)}</span>`
+          : `<span title="${escapeHtml(m.deliverability_note)}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono bg-zinc-500/10 text-zinc-600 dark:text-zinc-400 border border-zinc-500/20"><i data-lucide="mail" class="w-3 h-3"></i>${escapeHtml(m.email_guess)}</span>`;
+
+        const sharedHtml = (m.shared_skills || []).slice(0, 4).map((t) =>
+          `<span class="px-1.5 py-0.5 rounded text-[11px] bg-zinc-100 dark:bg-obsidian-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700/80">${escapeHtml(t)}</span>`
+        ).join('');
+
+        return `
+          <article class="group rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 hover:border-indigo-500/50 transition p-4 flex flex-col justify-between gap-3.5 shadow-xs">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="text-base font-semibold tracking-tight truncate">${escapeHtml(m.founder)}</h3>
+                    <span class="text-xs text-zinc-500">• ${escapeHtml(m.role)}</span>
+                  </div>
+                  <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">
+                    <span class="font-medium text-zinc-900 dark:text-zinc-200">${escapeHtml(m.company)}</span>
+                    · ${escapeHtml(m.stage)} · ${escapeHtml(m.location)}
+                  </p>
+                </div>
+                <div class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-mono font-semibold border tabular-nums ${scoreColor}">
+                  ${m.match_score}% match
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${mxBadge}
+              </div>
+
+              <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                ${escapeHtml(m.why_match)}
+              </p>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${sharedHtml}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-2">
+              <button type="button" onclick="openDrawer('${escapeHtml(m.id)}')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800 transition cursor-pointer">
+                <i data-lucide="panel-right-open" class="w-3.5 h-3.5"></i>
+                Inspect Profile
+              </button>
+              <button type="button" onclick="openComposer('${escapeHtml(m.id)}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer">
+                <i data-lucide="pen-line" class="w-3.5 h-3.5"></i>
+                Draft Email
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function openCurrentDrawer() {
+      if (state.selectedStartup) {
+        openDrawer(state.selectedStartup.id);
+      } else if (state.matches.length) {
+        openDrawer(state.matches[0].id);
+      } else {
+        fetchMatches(true).then(() => {
+          if (state.matches.length) openDrawer(state.matches[0].id);
+        });
+      }
+    }
+
+    async function openDrawer(startupId) {
+      const startup = state.matches.find((m) => m.id === startupId);
+      if (!startup) return;
+      state.selectedStartup = startup;
+      state.drawerOpen = true;
+
+      document.getElementById('drawerTitle').textContent = `${startup.founder} — ${startup.company}`;
+      document.getElementById('drawerLinkedInLink').href = `https://www.linkedin.com/in/${encodeURIComponent(startup.linkedin_slug)}/`;
+      document.getElementById('drawerComposeBtn').onclick = () => {
+        closeDrawer();
+        openComposer(startup.id);
+      };
+
+      renderDrawerBody(startup, null);
+
+      document.getElementById('drawerBackdrop').classList.remove('hidden');
+      const drawer = document.getElementById('founderDrawer');
+      drawer.classList.remove('translate-x-full');
+      setStep(state.step);
+      lucide.createIcons();
+
+      // Trigger fresh live MX check
+      try {
+        const res = await fetch('/api/verify-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ startup_id: startup.id }),
+        });
+        if (res.ok) {
+          const mxPack = await res.json();
+          renderDrawerBody(startup, mxPack);
+          lucide.createIcons();
+        }
+      } catch (_) {}
+    }
+
+    function renderDrawerBody(startup, liveMxPack) {
+      const candidates = liveMxPack ? liveMxPack.candidates : (startup.email_candidates || []);
+      const mx = liveMxPack ? liveMxPack.mx : {
+        mx_valid: startup.mx_valid,
+        provider: startup.mail_provider,
+        mx_records: startup.mx_records || [],
+        deliverability_note: startup.deliverability_note || 'Checking live MX...',
+      };
+
+      const tagsHtml = (startup.tags || []).map((t) =>
+        `<span class="px-2 py-0.5 rounded-md text-xs bg-zinc-100 dark:bg-obsidian-800 border border-zinc-200 dark:border-zinc-700">${escapeHtml(t)}</span>`
+      ).join('');
+
+      const candidatesHtml = candidates.map((c) => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-zinc-50 dark:bg-obsidian-950 border border-zinc-200 dark:border-zinc-800">
+          <div>
+            <p class="text-xs font-mono font-medium">${escapeHtml(c.email)}</p>
+            <p class="text-[11px] text-zinc-500">Pattern: ${escapeHtml(c.pattern)}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-[10px] font-medium ${c.confidence === 'High' ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'bg-zinc-500/15 text-zinc-500'}">${escapeHtml(c.confidence)}</span>
+            <button type="button" onclick="navigator.clipboard.writeText('${escapeHtml(c.email)}'); showToast('Copied email pattern', 'success')" class="p-1 rounded hover:bg-zinc-200 dark:hover:bg-obsidian-800 cursor-pointer">
+              <i data-lucide="copy" class="w-3 h-3"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      const mxRecordsHtml = (mx.mx_records || []).slice(0, 3).map((r) =>
+        `<li class="font-mono text-[11px] text-zinc-500">pri=${r.preference} → ${escapeHtml(r.exchange)}</li>`
+      ).join('');
+
+      document.getElementById('drawerBody').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">${startup.match_score}% Match</span>
+          <span class="px-2.5 py-1 rounded-md text-xs bg-zinc-100 dark:bg-obsidian-800">${escapeHtml(startup.stage)}</span>
+          <span class="px-2.5 py-1 rounded-md text-xs bg-zinc-100 dark:bg-obsidian-800">${escapeHtml(startup.location)}</span>
+          <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-zinc-100 dark:bg-obsidian-800">${escapeHtml(startup.domain)}</span>
+        </div>
+
+        <div>
+          <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-1">Company Thesis</p>
+          <p class="text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">${escapeHtml(startup.bio)}</p>
+        </div>
+
+        <div class="rounded-xl border border-indigo-500/25 bg-indigo-500/5 p-3.5">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-indigo-500 mb-1">Recent Factual Milestone</p>
+          <p class="text-xs leading-relaxed text-zinc-800 dark:text-zinc-200">${escapeHtml(startup.recent_milestone)}</p>
+        </div>
+
+        <div>
+          <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-2">Tech &amp; Product Tags</p>
+          <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+        </div>
+
+        <div class="space-y-2.5 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4 ${mx.mx_valid ? 'text-emerald-500' : 'text-zinc-400'}"></i>
+              Live DNS MX &amp; Email Permutations
+            </p>
+            <span class="text-[11px] text-zinc-500">${escapeHtml(mx.provider || '')}</span>
+          </div>
+          <p class="text-[11px] text-zinc-500">${escapeHtml(mx.deliverability_note)}</p>
+          ${mxRecordsHtml ? `<ul class="space-y-0.5 pl-1">${mxRecordsHtml}</ul>` : ''}
+          <div class="space-y-2 pt-1">${candidatesHtml}</div>
+        </div>
+      `;
+    }
+
+    function closeDrawer() {
+      state.drawerOpen = false;
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+      document.getElementById('founderDrawer').classList.add('translate-x-full');
+      setStep(state.step);
+    }
+
+    async function openComposer(startupId) {
+      const startup = state.matches.find((m) => m.id === startupId);
+      if (!startup) return;
+      state.selectedStartup = startup;
+      setStep(4);
+
+      document.getElementById('composerFounderName').textContent = startup.founder;
+      document.getElementById('composerCompanyRole').textContent = `${startup.role} at ${startup.company} · ${startup.location}`;
+      document.getElementById('composerScoreBadge').textContent = `${startup.match_score}% match`;
+
+      const selectEl = document.getElementById('composerToEmail');
+      const candidates = startup.email_candidates || [{ email: startup.email_guess, confidence: 'Pattern' }];
+      selectEl.innerHTML = candidates.map((c) =>
+        `<option value="${escapeHtml(c.email)}">${escapeHtml(c.email)} (${escapeHtml(c.confidence)})</option>`
+      ).join('');
+      document.getElementById('composerMxNote').textContent = startup.deliverability_note || '';
+
+      updateToneButtons();
+      await regenerateCurrentEmail();
+    }
+
+    function selectTone(tone) {
+      state.selectedTone = tone;
+      updateToneButtons();
+      regenerateCurrentEmail();
+    }
+
+    function updateToneButtons() {
+      document.querySelectorAll('.tone-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-tone') === state.selectedTone;
+        btn.className = active
+          ? 'tone-btn px-2.5 py-2 rounded-lg text-xs font-medium border transition cursor-pointer bg-indigo-600 text-white border-indigo-600'
+          : 'tone-btn px-2.5 py-2 rounded-lg text-xs font-medium border transition cursor-pointer border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800';
+      });
+    }
+
+    async function regenerateCurrentEmail() {
+      if (!state.selectedStartup) return;
+      const toEmail = document.getElementById('composerToEmail').value || state.selectedStartup.email_guess;
+
+      try {
+        const res = await fetch('/api/generate-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            startup_id: state.selectedStartup.id,
+            tone: state.selectedTone,
+            profile: state.profile,
+            candidate_email: toEmail,
+          }),
+        });
+        const draft = await res.json();
+        if (!res.ok) throw new Error(draft.detail || 'Email generation failed');
+
+        state.currentDraft = draft;
+        document.getElementById('composerSubject').value = draft.subject;
+        document.getElementById('composerBody').value = draft.body;
+        document.getElementById('hookMilestone').textContent = draft.hooks_used.milestone;
+        document.getElementById('hookUserBuild').textContent = draft.hooks_used.user_build_hook;
+        document.getElementById('hookSkillsBadges').innerHTML = (draft.hooks_used.shared_skills || [])
+          .map((s) => `<span class="px-2 py-0.5 rounded text-[11px] bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">${escapeHtml(s)}</span>`)
+          .join('');
+
+        updateWordCount();
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    function updateWordCount() {
+      const body = document.getElementById('composerBody').value.trim();
+      const words = body ? body.split(/\s+/).length : 0;
+      const badge = document.getElementById('wordCountBadge');
+      badge.textContent = `${words} / 110 words`;
+      if (words <= 110) {
+        badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono tabular-nums bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20';
+      } else {
+        badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-mono tabular-nums bg-amber-500/10 text-amber-600 dark:text-amber-300 border border-amber-500/20';
+      }
+    }
+
+    function toggleSmtpPanel() {
+      const panel = document.getElementById('smtpPanel');
+      panel.classList.toggle('hidden');
+    }
+
+    async function copyEmailToClipboard() {
+      const subject = document.getElementById('composerSubject').value;
+      const body = document.getElementById('composerBody').value;
+      await navigator.clipboard.writeText(`Subject: ${subject}\n\n${body}`);
+      showToast('Copied subject & body to clipboard', 'success');
+    }
+
+    async function sendOutreach(mode) {
+      if (!state.selectedStartup) {
+        showToast('Select a founder first', 'error');
+        return;
+      }
+
+      const payload = {
+        startup_id: state.selectedStartup.id,
+        to_email: document.getElementById('composerToEmail').value,
+        tone: state.selectedTone,
+        subject: document.getElementById('composerSubject').value,
+        body: document.getElementById('composerBody').value,
+        mode,
+      };
+
+      if (mode === 'test_smtp') {
+        payload.smtp_config = {
+          host: document.getElementById('smtpHost').value,
+          port: Number(document.getElementById('smtpPort').value || 587),
+          username: document.getElementById('smtpUser').value,
+          password: document.getElementById('smtpPass').value,
+          test_to_email: document.getElementById('smtpTestTo').value,
+        };
+      }
+
+      try {
+        const res = await fetch('/api/outreach', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Could not save outreach');
+
+        showToast(data.item.delivery_note, 'success');
+        await fetchOutreach();
+        setStep(5);
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function fetchOutreach() {
+      try {
+        const res = await fetch('/api/outreach');
+        const data = await res.json();
+        state.outreach = data.items || [];
+        document.getElementById('navOutreachCount').textContent = state.outreach.length;
+        renderOutreach();
+      } catch (_) {}
+    }
+
+    function setTrackerView(view) {
+      state.trackerView = view;
+      renderOutreach();
+    }
+
+    function renderOutreach() {
+      const filterStatus = document.getElementById('trackerStatusFilter').value;
+      const items = filterStatus === 'All'
+        ? state.outreach
+        : state.outreach.filter((i) => i.status === filterStatus);
+
+      // Update view toggle pills
+      const tBtn = document.getElementById('viewTableBtn');
+      const kBtn = document.getElementById('viewKanbanBtn');
+      tBtn.className = state.trackerView === 'table'
+        ? 'px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-600 text-white cursor-pointer'
+        : 'px-2.5 py-1 rounded-md text-xs font-medium text-zinc-600 dark:text-zinc-400 cursor-pointer';
+      kBtn.className = state.trackerView === 'kanban'
+        ? 'px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-600 text-white cursor-pointer'
+        : 'px-2.5 py-1 rounded-md text-xs font-medium text-zinc-600 dark:text-zinc-400 cursor-pointer';
+
+      // KPI Strip
+      const counts = { Total: state.outreach.length, Drafted: 0, 'Test Sent': 0, 'Follow-up Due': 0, Replied: 0 };
+      state.outreach.forEach((i) => {
+        if (counts[i.status] !== undefined) counts[i.status] += 1;
+      });
+      document.getElementById('trackerStats').innerHTML = Object.entries(counts).map(([label, val]) => `
+        <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 px-3.5 py-2.5">
+          <p class="text-[11px] text-zinc-500">${escapeHtml(label)}</p>
+          <p class="text-lg font-semibold font-mono tabular-nums mt-0.5">${val}</p>
+        </div>
+      `).join('');
+
+      const emptyEl = document.getElementById('trackerEmpty');
+      const tableWrap = document.getElementById('trackerTableWrap');
+      const kanbanWrap = document.getElementById('trackerKanbanWrap');
+
+      if (!items.length) {
+        emptyEl.classList.remove('hidden');
+        tableWrap.classList.add('hidden');
+        kanbanWrap.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+
+      if (state.trackerView === 'table') {
+        tableWrap.classList.remove('hidden');
+        kanbanWrap.classList.add('hidden');
+        document.getElementById('trackerTableBody').innerHTML = items.map((item) => {
+          const dt = new Date(item.updated_at).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+          const statusCls = STATUS_COLORS[item.status] || STATUS_COLORS['Drafted'];
+          return `
+            <tr class="hover:bg-zinc-50/70 dark:hover:bg-obsidian-850/60 transition">
+              <td class="px-4 py-3">
+                <p class="font-semibold text-zinc-900 dark:text-zinc-100">${escapeHtml(item.founder)}</p>
+                <p class="text-[11px] text-zinc-500">${escapeHtml(item.company)}</p>
+              </td>
+              <td class="px-4 py-3 max-w-xs">
+                <p class="font-mono text-[11px] text-zinc-500">${escapeHtml(item.to_email)}</p>
+                <p class="font-medium truncate mt-0.5">${escapeHtml(item.subject)}</p>
+              </td>
+              <td class="px-4 py-3">
+                <span class="text-zinc-700 dark:text-zinc-300">${escapeHtml(item.tone)}</span>
+                <p class="text-[11px] font-mono text-zinc-500">${item.word_count} words</p>
+              </td>
+              <td class="px-4 py-3">
+                <select onchange="updateOutreachStatus('${escapeHtml(item.id)}', this.value)" class="px-2 py-1 rounded-md text-[11px] font-medium border ${statusCls} bg-transparent cursor-pointer">
+                  ${['Drafted', 'Test Sent', 'Follow-up Due', 'Replied'].map((st) => `<option value="${st}" ${item.status === st ? 'selected' : ''} class="bg-white dark:bg-obsidian-900 text-zinc-900 dark:text-zinc-100">${st}</option>`).join('')}
+                </select>
+              </td>
+              <td class="px-4 py-3 text-[11px] text-zinc-500 whitespace-nowrap">${escapeHtml(dt)}</td>
+              <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
+                <button type="button" onclick="reopenOutreach('${escapeHtml(item.id)}')" class="px-2 py-1 rounded border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-obsidian-800 cursor-pointer">Edit</button>
+                <button type="button" onclick="deleteOutreach('${escapeHtml(item.id)}')" class="px-2 py-1 rounded border border-red-500/20 text-red-500 hover:bg-red-500/10 cursor-pointer">Delete</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } else {
+        tableWrap.classList.add('hidden');
+        kanbanWrap.classList.remove('hidden');
+        const columns = ['Drafted', 'Test Sent', 'Follow-up Due', 'Replied'];
+        kanbanWrap.innerHTML = columns.map((col) => {
+          const colItems = items.filter((i) => i.status === col);
+          return `
+            <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-obsidian-900/60 p-3 space-y-2.5">
+              <div class="flex items-center justify-between px-1">
+                <span class="text-xs font-semibold">${col}</span>
+                <span class="text-[11px] font-mono text-zinc-500">${colItems.length}</span>
+              </div>
+              <div class="space-y-2">
+                ${colItems.map((item) => `
+                  <div class="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-obsidian-900 p-3 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <p class="text-xs font-semibold">${escapeHtml(item.founder)}</p>
+                        <p class="text-[11px] text-zinc-500">${escapeHtml(item.company)}</p>
+                      </div>
+                      <span class="text-[10px] font-mono text-zinc-500">${item.word_count}w</span>
+                    </div>
+                    <p class="text-[11px] font-medium line-clamp-2">${escapeHtml(item.subject)}</p>
+                    <div class="flex items-center justify-between pt-1">
+                      <select onchange="updateOutreachStatus('${escapeHtml(item.id)}', this.value)" class="px-1.5 py-0.5 rounded text-[10px] border border-zinc-200 dark:border-zinc-800 bg-transparent">
+                        ${columns.map((st) => `<option value="${st}" ${item.status === st ? 'selected' : ''} class="bg-white dark:bg-obsidian-900">${st}</option>`).join('')}
+                      </select>
+                      <button type="button" onclick="reopenOutreach('${escapeHtml(item.id)}')" class="text-[11px] text-indigo-500 hover:underline cursor-pointer">Open</button>
+                    </div>
+                  </div>
+                `).join('') || '<p class="text-[11px] text-zinc-500 px-1 py-4 text-center">Empty</p>'}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      lucide.createIcons();
+    }
+
+    async function updateOutreachStatus(itemId, newStatus) {
+      try {
+        const res = await fetch(`/api/outreach/${encodeURIComponent(itemId)}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus }),
+        });
+        if (!res.ok) throw new Error('Status update failed');
+        await fetchOutreach();
+        showToast(`Status updated to ${newStatus}`, 'success');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    async function deleteOutreach(itemId) {
+      try {
+        const res = await fetch(`/api/outreach/${encodeURIComponent(itemId)}`, { method: 'DELETE' });
+        if (!res.ok) throw new Error('Delete failed');
+        await fetchOutreach();
+        showToast('Removed outreach record', 'info');
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    }
+
+    function reopenOutreach(itemId) {
+      const item = state.outreach.find((i) => i.id === itemId);
+      if (!item) return;
+      const startup = state.matches.find((m) => m.id === item.startup_id);
+      if (startup) {
+        state.selectedStartup = startup;
+      }
+      state.selectedTone = item.tone || 'Direct Builder';
+      setStep(4);
+      if (startup) {
+        document.getElementById('composerFounderName').textContent = startup.founder;
+        document.getElementById('composerCompanyRole').textContent = `${startup.role} at ${startup.company} · ${startup.location}`;
+        document.getElementById('composerScoreBadge').textContent = `${startup.match_score}% match`;
+      }
+      document.getElementById('composerSubject').value = item.subject;
+      document.getElementById('composerBody').value = item.body;
+      updateToneButtons();
+      updateWordCount();
+    }
+
+    async function bootstrap() {
+      initTheme();
+      setStep(1);
+      lucide.createIcons();
+      try {
+        const [profRes, outRes] = await Promise.all([
+          fetch('/api/profile'),
+          fetch('/api/outreach'),
+        ]);
+        if (profRes.ok) {
+          const profData = await profRes.json();
+          if (profData.profile && (profData.profile.extracted_skills || []).length > 0) {
+            applyProfileToUI(profData.profile);
+          }
+        }
+        if (outRes.ok) {
+          const outData = await outRes.json();
+          state.outreach = outData.items || [];
+          document.getElementById('navOutreachCount').textContent = state.outreach.length;
+        }
+      } catch (_) {}
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>
+

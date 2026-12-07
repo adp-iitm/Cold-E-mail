@@ -1,0 +1,540 @@
+[
+  {
+    "id": "sarvam-ai",
+    "company": "Sarvam AI",
+    "founder": "Vivek Raghavan",
+    "role": "Co-Founder",
+    "linkedin_slug": "vivek-raghavan-204628",
+    "domain": "sarvam.ai",
+    "location": "Bengaluru",
+    "stage": "Series A",
+    "bio": "Building full-stack sovereign generative AI models, voice-first enterprise agents, and Indic language infrastructure tailored for India's population-scale use cases.",
+    "tags": [
+      "Indic LLMs",
+      "Voice AI",
+      "Sovereign AI",
+      "PyTorch",
+      "Speech Synthesis",
+      "Enterprise Agents",
+      "NLP",
+      "Python",
+      "Distributed Training"
+    ],
+    "recent_milestone": "Launched Sarvam 2B open-weights Indic LLM and Bulbul/Saaras speech models supporting 10+ Indian languages.",
+    "email_patterns": [
+      "first@domain",
+      "first.last@domain"
+    ]
+  },
+  {
+    "id": "krutrim",
+    "company": "Krutrim",
+    "founder": "Bhavish Aggarwal",
+    "role": "Founder",
+    "linkedin_slug": "bhavishaggarwal",
+    "domain": "olakrutrim.com",
+    "location": "Bengaluru",
+    "stage": "Series A / Unicorn",
+    "bio": "Developing India's full-stack AI computing ecosystem spanning foundational multilingual LLMs, AI cloud infrastructure, and developer inference APIs.",
+    "tags": [
+      "Foundation Models",
+      "AI Cloud",
+      "GPU Infrastructure",
+      "Indic NLP",
+      "Inference APIs",
+      "Kubernetes",
+      "Python",
+      "MLOps"
+    ],
+    "recent_milestone": "Rolled out Krutrim Cloud developer platform with serverless LLM inference APIs and sovereign GPU clusters.",
+    "email_patterns": [
+      "first@domain",
+      "first.last@domain"
+    ]
+  },
+  {
+    "id": "composio",
+    "company": "Composio",
+    "founder": "Soham Ganatra",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "sohamganatra",
+    "domain": "composio.dev",
+    "location": "Bengaluru / San Francisco",
+    "stage": "Seed / Series A",
+    "bio": "Powering the integration and tool-calling layer for AI agents with managed OAuth authentication, deterministic function schemas, and 250+ app connectors.",
+    "tags": [
+      "AI Agents",
+      "Tool Calling",
+      "Developer Tools",
+      "TypeScript",
+      "Python",
+      "OAuth",
+      "MCP",
+      "LLM Infrastructure",
+      "SDKs"
+    ],
+    "recent_milestone": "Scaled open-source agent tooling ecosystem past 250+ integrations across LangChain, CrewAI, and AutoGen workflows.",
+    "email_patterns": [
+      "first@domain",
+      "first.last@domain"
+    ]
+  },
+  {
+    "id": "dubverse",
+    "company": "Dubverse",
+    "founder": "Anuja Dhawan",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "anujadhawan",
+    "domain": "dubverse.ai",
+    "location": "Gurugram",
+    "stage": "Seed",
+    "bio": "AI-powered video dubbing, generative voice cloning, and automated subtitle localization studio helping creators and media teams publish across 30+ languages.",
+    "tags": [
+      "Generative Audio",
+      "Video AI",
+      "TTS",
+      "Multilingual",
+      "Creator Tools",
+      "Python",
+      "React",
+      "Speech AI"
+    ],
+    "recent_milestone": "Expanded automated AI dubbing and studio-grade voice cloning across 60+ regional and global languages for creators.",
+    "email_patterns": [
+      "first@domain",
+      "first.last@domain"
+    ]
+  },
+  {
+    "id": "hasura",
+    "company": "Hasura",
+    "founder": "Tanmai Gopal",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "tanmaig",
+    "domain": "hasura.io",
+    "location": "Bengaluru / San Francisco",
+    "stage": "Series C",
+    "bio": "Building instant GraphQL, federated data APIs, and semantic AI data access layers (PromptQL) that connect LLMs and applications securely to enterprise databases.",
+    "tags": [
+      "GraphQL",
+      "Data APIs",
+      "PromptQL",
+      "Distributed Systems",
+      "PostgreSQL",
+      "Rust",
+      "Haskell",
+      "TypeScript",
+      "Developer Platform"
+    ],
+    "recent_milestone": "Introduced Hasura DDN and PromptQL to give AI agents deterministic, natural-language access over federated enterprise data.",
+    "email_patterns": [
+      "first@domain",
+      "first.last@domain"
+    ]
+  },
+  {
+    "id": "postman",
+    "company": "Postman",
+    "founder": "Abhinav Asthana",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "abhinavasthana",
+    "domain": "postman.com",
+    "location": "Bengaluru / San Francisco",
+    "stage": "Series D / Growth",
+    "bio": "The world's leading collaborative API platform used by over 30 million developers to design, test, document, mock, and monitor APIs and AI agent endpoints.",
+    "tags": [
+      "API Platform",
+      "Developer Tools",
+      "JavaScript",
+      "TypeScript",
+      "Node.js",
+      "Microservices",
+      "Testing",
+      "Cloud SaaS",
+      "AI Assistants"
+    ],
+    "recent_milestone": "Launched Postbot AI assistant and API Network workflows to accelerate automated test generation and API discovery.",
+    "email_patterns": [
+      "first@domain",
+      "first.last@domain"
+    ]
+  },
+  {
+    "id": "razorpay",
+    "company": "Razorpay",
+    "founder": "Harshil Mathur",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "harshilmathur",
+    "domain": "razorpay.com",
+    "location": "Bengaluru",
+    "stage": "Growth / Late Stage",
+    "bio": "Full-stack fintech and payments infrastructure powering online checkouts, RazorpayX business banking, UPI switch scale, and omnichannel POS for Indian businesses.",
+    "tags": [
+      "Fintech",
+      "Payments",
+      "UPI",
+      "Distributed Systems",
+      "Go",
+      "Python",
+      "Fraud Detection",
+      "B2B Banking",
+      "High Availability"
+    ],
+    "recent_milestone": "Expanded Data Science and AI-driven payment routing (Optimizer) plus cross-border fintech infrastructure across Southeast Asia.",
+    "email_patterns": [
+      "first.last@domain",
+      "first@domain"
+    ]
+  },
+  {
+    "id": "zepto",
+    "company": "Zepto",
+    "founder": "Aadit Palicha",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "aadit-palicha",
+    "domain": "zeptonow.com",
+    "location": "Mumbai / Bengaluru",
+    "stage": "Late Stage / Unicorn",
+    "bio": "India's fastest-growing 10-minute quick-commerce platform combining hyperlocal dark-store networks, real-time inventory ML, and dynamic last-mile dispatch.",
+    "tags": [
+      "Quick Commerce",
+      "Supply Chain",
+      "Demand Forecasting",
+      "Geospatial ML",
+      "Backend Scale",
+      "Go",
+      "Python",
+      "Consumer App",
+      "Logistics"
+    ],
+    "recent_milestone": "Scaled past hundreds of dark stores nationwide with Zepto Pass and automated demand-forecasting supply chain systems.",
+    "email_patterns": [
+      "first.last@domain",
+      "first@domain"
+    ]
+  },
+  {
+    "id": "smallcase",
+    "company": "Smallcase",
+    "founder": "Vasanth Kamath",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "vasanthkamath",
+    "domain": "smallcase.com",
+    "location": "Bengaluru",
+    "stage": "Series C",
+    "bio": "WealthTech infrastructure and direct-indexing platform enabling retail investors and advisors to build diversified portfolios of stocks and ETFs seamlessly.",
+    "tags": [
+      "WealthTech",
+      "Fintech",
+      "Portfolio Analytics",
+      "React",
+      "Node.js",
+      "Python",
+      "Data Visualization",
+      "Consumer Finance",
+      "APIs"
+    ],
+    "recent_milestone": "Expanded asset management and Windmill Capital indexing offerings alongside broker-ecosystem API integrations.",
+    "email_patterns": [
+      "first@domain",
+      "first.last@domain"
+    ]
+  },
+  {
+    "id": "browserstack",
+    "company": "BrowserStack",
+    "founder": "Ritesh Arora",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "ritesh-arora-6994823",
+    "domain": "browserstack.com",
+    "location": "Mumbai / San Francisco",
+    "stage": "Series B / Bootstrapped-first",
+    "bio": "Global cloud testing infrastructure giving engineering teams instant access to thousands of real mobile devices and browsers for automated QA, visual testing, and accessibility.",
+    "tags": [
+      "Cloud Testing",
+      "DevOps",
+      "QA Automation",
+      "Selenium",
+      "Playwright",
+      "Distributed Infra",
+      "Virtualization",
+      "Developer Tools",
+      "AI Testing"
+    ],
+    "recent_milestone": "Launched Low-Code Automation and AI-powered test observability suites to cut flaky CI/CD feedback loops.",
+    "email_patterns": [
+      "first@domain",
+      "first.last@domain"
+    ]
+  },
+  {
+    "id": "sprinto",
+    "company": "Sprinto",
+    "founder": "Girish Redekar",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "girishredekar",
+    "domain": "sprinto.com",
+    "location": "Bengaluru",
+    "stage": "Series B",
+    "bio": "Automated security compliance and cloud risk governance platform helping fast-moving SaaS companies continuously monitor SOC 2, ISO 27001, and HIPAA controls.",
+    "tags": [
+      "Cybersecurity",
+      "GRC",
+      "Compliance Automation",
+      "Cloud Security",
+      "AWS",
+      "B2B SaaS",
+      "TypeScript",
+      "Python",
+      "Workflow Automation"
+    ],
+    "recent_milestone": "Secured Series B growth financing and introduced AI-assisted risk mapping and automated evidence collection across 200+ cloud integrations.",
+    "email_patterns": [
+      "first@domain",
+      "first.last@domain"
+    ]
+  },
+  {
+    "id": "ather-energy",
+    "company": "Ather Energy",
+    "founder": "Tarun Mehta",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "tarun-mehta-92099015",
+    "domain": "atherenergy.com",
+    "location": "Bengaluru",
+    "stage": "Pre-IPO / Growth",
+    "bio": "Electric two-wheeler pioneer designing connected smart scooters, battery management firmware, fast-charging grids, and vehicle telemetry stacks in-house.",
+    "tags": [
+      "EV",
+      "Embedded Systems",
+      "IoT",
+      "Telemetry",
+      "Battery Tech",
+      "Edge AI",
+      "Hardware",
+      "C++",
+      "Python",
+      "Android Automotive"
+    ],
+    "recent_milestone": "Launched the Ather Rizta family scooter alongside Atherstack 6 over-the-air connected dashboard intelligence.",
+    "email_patterns": [
+      "first.last@domain",
+      "first@domain"
+    ]
+  },
+  {
+    "id": "groww",
+    "company": "Groww",
+    "founder": "Lalit Keshre",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "lalitkeshre",
+    "domain": "groww.in",
+    "location": "Bengaluru",
+    "stage": "Late Stage / Unicorn",
+    "bio": "India's largest retail investing platform by active investors, democratizing stocks, mutual funds, F&O, and UPI payments through high-trust mobile-first product engineering.",
+    "tags": [
+      "Fintech",
+      "Consumer App",
+      "High Concurrency",
+      "Java",
+      "Kotlin",
+      "React Native",
+      "Trading Systems",
+      "Data Science",
+      "Product Growth"
+    ],
+    "recent_milestone": "Became India's top retail stockbroker by active NSE clients while expanding mutual fund AMC and UPI offerings.",
+    "email_patterns": [
+      "first.last@domain",
+      "first@domain"
+    ]
+  },
+  {
+    "id": "pixxel",
+    "company": "Pixxel",
+    "founder": "Awais Ahmed",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "awaisahmedna",
+    "domain": "pixxel.space",
+    "location": "Bengaluru / Los Angeles",
+    "stage": "Series B",
+    "bio": "SpaceTech pioneer building a constellation of hyperspectral earth-imaging satellites and geospatial analytics software (Aurora) for climate, agriculture, and defense.",
+    "tags": [
+      "SpaceTech",
+      "Computer Vision",
+      "Geospatial AI",
+      "Remote Sensing",
+      "Python",
+      "Satellite Data",
+      "Deep Learning",
+      "Aerospace"
+    ],
+    "recent_milestone": "Prepared commercial Firefly hyperspectral satellite constellation deployment and Aurora earth-observation analytics platform.",
+    "email_patterns": [
+      "first@domain",
+      "first.last@domain"
+    ]
+  },
+  {
+    "id": "uniphore",
+    "company": "Uniphore",
+    "founder": "Umesh Sachdev",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "umeshsachdev",
+    "domain": "uniphore.com",
+    "location": "Chennai / Palo Alto",
+    "stage": "Series E / Unicorn",
+    "bio": "Zero-data-AI enterprise platform unifying conversational AI, emotion/multimodal intelligence, knowledge graphs, and workflow agents for global contact centers.",
+    "tags": [
+      "Enterprise AI",
+      "Conversational AI",
+      "Multimodal ML",
+      "Knowledge Graphs",
+      "NLP",
+      "Speech Analytics",
+      "Python",
+      "B2B SaaS"
+    ],
+    "recent_milestone": "Rolled out the X-Platform combining multimodal AI, small language models, and enterprise RAG orchestration.",
+    "email_patterns": [
+      "first.last@domain",
+      "first@domain"
+    ]
+  },
+  {
+    "id": "neysa",
+    "company": "Neysa",
+    "founder": "Sharad Sanghi",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "sharadsanghi",
+    "domain": "neysa.ai",
+    "location": "Mumbai",
+    "stage": "Series A",
+    "bio": "AI Acceleration Cloud System provider delivering sovereign GPU-as-a-Service, Velocis cloud orchestration, and security-first MLOps for Indian enterprises.",
+    "tags": [
+      "AI Cloud",
+      "GPUaaS",
+      "Kubernetes",
+      "MLOps",
+      "Distributed Infra",
+      "Networking",
+      "Observability",
+      "Python",
+      "Go"
+    ],
+    "recent_milestone": "Raised Series A funding and launched Velocis AI cloud platform with integrated GPU observability and compliance.",
+    "email_patterns": [
+      "first.last@domain",
+      "first@domain"
+    ]
+  },
+  {
+    "id": "soket-ai",
+    "company": "Soket AI",
+    "founder": "Abhishek Upperwal",
+    "role": "Founder & CEO",
+    "linkedin_slug": "upperwal",
+    "domain": "soket.ai",
+    "location": "Gurugram",
+    "stage": "Seed",
+    "bio": "Building open-source, compute-efficient foundational AI models (Pragna) and multilingual datasets tailored for Indian languages and low-resource deployment.",
+    "tags": [
+      "Open Source AI",
+      "Foundation Models",
+      "Indic LLMs",
+      "Pre-training",
+      "PyTorch",
+      "Tokenizer Design",
+      "NLP",
+      "Python",
+      "Research"
+    ],
+    "recent_milestone": "Released Pragna-1B open-source multilingual foundation model trained across major Indian languages and English.",
+    "email_patterns": [
+      "first@domain",
+      "first.last@domain"
+    ]
+  },
+  {
+    "id": "kuku-fm",
+    "company": "Kuku FM",
+    "founder": "Lal Chand Bisu",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "lalchandbisu",
+    "domain": "kukufm.com",
+    "location": "Mumbai",
+    "stage": "Series C",
+    "bio": "Leading vernacular audio storytelling, audiobooks, and micro-drama entertainment platform serving millions of paying regional listeners across India.",
+    "tags": [
+      "Consumer Media",
+      "Recommendation Systems",
+      "Audio AI",
+      "Vernacular",
+      "Mobile Engineering",
+      "Personalization",
+      "Growth",
+      "Python",
+      "Kotlin"
+    ],
+    "recent_milestone": "Expanded AI-assisted content production and personalization engines across 7+ Indian languages with millions of paid subscribers.",
+    "email_patterns": [
+      "first@domain",
+      "first.last@domain"
+    ]
+  },
+  {
+    "id": "ultrahuman",
+    "company": "Ultrahuman",
+    "founder": "Mohit Kumar",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "mohitkumarr",
+    "domain": "ultrahuman.com",
+    "location": "Bengaluru",
+    "stage": "Series B",
+    "bio": "Metabolic fitness and wearable health-tech platform building the Ultrahuman Ring AIR, continuous glucose telemetry, and home biomarker intelligence.",
+    "tags": [
+      "HealthTech",
+      "Wearables",
+      "Biometrics",
+      "Embedded Firmware",
+      "Signal Processing",
+      "Mobile App",
+      "Time Series ML",
+      "Swift",
+      "Python"
+    ],
+    "recent_milestone": "Launched Ring AIR PowerPlugs modular health algorithms and Blood Vision biomarker platform globally.",
+    "email_patterns": [
+      "first@domain",
+      "first.last@domain"
+    ]
+  },
+  {
+    "id": "rocketlane",
+    "company": "Rocketlane",
+    "founder": "Srikrishnan Ganesan",
+    "role": "Co-Founder & CEO",
+    "linkedin_slug": "srikrishnang",
+    "domain": "rocketlane.com",
+    "location": "Chennai",
+    "stage": "Series B",
+    "bio": "Purpose-built B2B customer onboarding, project delivery, and professional services automation (PSA) SaaS platform used by high-growth software teams globally.",
+    "tags": [
+      "B2B SaaS",
+      "Customer Onboarding",
+      "PSA",
+      "React",
+      "TypeScript",
+      "Workflow Automation",
+      "AI Copilots",
+      "Product Design",
+      "Enterprise SaaS"
+    ],
+    "recent_milestone": "Closed Series B financing and rolled out Nitro AI for automated project staffing, status summaries, and time tracking.",
+    "email_patterns": [
+      "first@domain",
+      "first.last@domain"
+    ]
+  }
+]
+
